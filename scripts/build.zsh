@@ -26,7 +26,9 @@ done
 lipo -create "$stage/arm64" "$stage/x86_64" -output "$contents/MacOS/WindowRepair"
 codesign --force --sign - --timestamp=none "$app"
 codesign --verify --all-architectures --strict "$app"
-install -m 644 README.md "$out/使用说明.md"
+# Retarget the language links for the two offline guides.
+sed 's|([.]/README[.]en[.]md)|(./UserGuide.md)|g' README.md > "$out/使用说明.md"
+sed 's|([.]/README[.]md)|(./使用说明.md)|g' README.en.md > "$out/UserGuide.md"
 archive=WeChatWindowRepair-macOS.zip
 ditto -c -k --keepParent --norsrc --noextattr --noqtn "$out" "$stage/$archive"
 mkdir "$stage/check"
