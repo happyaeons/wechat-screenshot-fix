@@ -30,6 +30,12 @@ Requires macOS 13 or later on an Apple silicon or Intel Mac. This unofficial app
 
 If macOS cannot verify the developer, check the download source first. Only if you trust the app, go to **System Settings → Privacy & Security**, locate the app, and click **Open Anyway**. If macOS warns that the app will damage your computer, stop. [Read Apple’s safety guidance](https://support.apple.com/en-us/102445)
 
+### Allow the repair app to access the WeChat folder
+
+1. Open the Apple menu  in the top-left corner of your Mac screen and choose **System Settings → Privacy & Security → Files & Folders**.
+2. Find **微信截图修复.app** and click the **ⓘ** button at the far right of that row.
+3. Under **Access Protected Folders**, turn on the switch next to **WeChat** (微信), then click **Done**.
+
 ## Backup and restore
 
 Quit WeChat. In the app, click **恢复上次配置** (Restore Previous Settings), or double-click `恢复上次配置.command` and follow the prompt.
