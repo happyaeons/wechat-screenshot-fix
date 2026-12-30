@@ -21,7 +21,7 @@ xcrun swiftc "${flags[@]}" scripts/Icon.swift -o "$stage/icon"
 "$stage/icon" "$stage/AppIcon.iconset"
 iconutil -c icns -o "$contents/Resources/AppIcon.icns" "$stage/AppIcon.iconset"
 for arch in arm64 x86_64; do
-  xcrun swiftc "${flags[@]}" -O -parse-as-library -target "$arch-apple-macos13.0" Sources/main.swift -o "$stage/$arch"
+  xcrun swiftc "${flags[@]}" -O -parse-as-library -target "$arch-apple-macos13.0" Sources/main.swift Sources/StarPrompt.swift -o "$stage/$arch"
 done
 lipo -create "$stage/arm64" "$stage/x86_64" -output "$contents/MacOS/WindowRepair"
 codesign --force --sign - --timestamp=none "$app"
