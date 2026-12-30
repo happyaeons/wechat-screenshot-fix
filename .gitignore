@@ -1,0 +1,10 @@
+/build/
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+*.db*
+global_config*
+/微信配置备份/
+*.xcuserstate
+.env*
